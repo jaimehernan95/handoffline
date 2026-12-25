@@ -1,0 +1,18 @@
+{
+  "fictional": true,
+  "notice": "All clients, aides, and medications on this page are fictional demo records.",
+  "handoffs": [
+    {
+      "id": "ho-seed-1",
+      "clientAlias": "Client M.",
+      "aideAlias": "Jordan P.",
+      "visitChange": "Ate lunch. Walked to the mailbox with a cane.",
+      "meds": "Morning blood-pressure tablet given.",
+      "risks": "None reported.",
+      "nextAction": "Evening visit: check that the cane is by the bed.",
+      "status": "confirmed",
+      "holdReason": "",
+      "createdAt": "2026-12-25T14:10:00.000Z"
+    }
+  ]
+}

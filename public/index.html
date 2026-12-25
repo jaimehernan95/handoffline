@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HandoffLine</title>
+  <link rel="stylesheet" href="style.css?v=4">
+  <script src="app.js?v=4" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./">Handoff<span>Line</span></a>
+      <p class="header-note">Track 1 · Conversation Relay</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow">Home-care visit handoff</p>
+      <h1>Aide calls. Handoff confirmed or held.</h1>
+      <p class="lead">Fictional demo records only. Not a clinical system.</p>
+    </section>
+
+    <section class="card call-card" aria-labelledby="call-heading">
+      <h2 id="call-heading">Call and confirm the handoff</h2>
+      <p id="call-status" class="status-line">Ready. A seeded handoff is already on file.</p>
+      <p id="phone-line" class="phone-line">Phone number appears here after Twilio is upgraded.</p>
+      <div class="example-row">
+        <button type="button" class="chip" data-scenario="routine" aria-pressed="false">Routine visit</button>
+        <button type="button" class="chip" data-scenario="missed-insulin" aria-pressed="false">Missed insulin</button>
+        <button type="button" class="chip" data-scenario="next-aide" aria-pressed="false">Next aide hears it</button>
+      </div>
+      <label for="input-text">Or type the aide’s words</label>
+      <textarea id="input-text" rows="3" placeholder="This is Maya Chen. Visit with Client R..."></textarea>
+      <div class="action-row">
+        <button type="button" class="primary-btn" id="send-btn">Send visit note</button>
+        <button type="button" class="ghost-btn" id="confirm-btn">Confirm corrected handoff</button>
+        <button type="button" class="ghost-btn" id="reset-btn">Reset demo</button>
+      </div>
+    </section>
+
+    <section class="card result-card" id="result-card" aria-live="polite">
+      <p class="result-kicker" id="result-kicker">Sample from previous shift</p>
+      <h2 id="result-title">Already on file</h2>
+      <dl class="handoff-grid" id="handoff-grid"></dl>
+      <p class="next-step" id="result-next">Next: run Routine visit. This sample is not the current call.</p>
+    </section>
+
+    <section class="card" aria-labelledby="transcript-heading">
+      <h2 id="transcript-heading">Call transcript</h2>
+      <ol id="transcript" class="transcript" aria-live="polite"></ol>
+    </section>
+  </main>
+</body>
+</html>

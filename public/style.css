@@ -1,0 +1,87 @@
+:root {
+  color-scheme: light;
+  --bg: #f4f4f6;
+  --card: #ffffff;
+  --ink: #121c2d;
+  --muted: #3d4b5c;
+  --line: #cacdd8;
+  --brand: #001489;
+  --primary: #0263e0;
+  --primary-strong: #001489;
+  --brand-soft: #ebf4ff;
+  --warn: #8a1c0f;
+  --warn-soft: #fdecee;
+  --ok: #0b6b32;
+  --ok-soft: #e6f6ec;
+  font-family: "TwilioSansText", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.55;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+.wrap { width: min(880px, calc(100% - 40px)); margin: 0 auto; }
+.site-header { background: #fff; border-bottom: 1px solid var(--line); }
+.header-inner { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { color: var(--ink); font-size: 1.3rem; font-weight: 800; letter-spacing: -.04em; text-decoration: none; }
+.brand span { color: var(--primary); }
+.header-note { margin: 0; color: var(--muted); font-size: .9rem; }
+.hero { padding: 22px 0 12px; }
+.eyebrow { margin: 0 0 6px; color: var(--primary); font-size: .82rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+h1 { margin: 0 0 8px; font-size: clamp(1.6rem, 4vw, 2.2rem); line-height: 1.1; letter-spacing: -.04em; }
+.lead { margin: 0; }
+.lead, .card p, .status-line, .phone-line { color: var(--muted); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; margin: 0 0 18px; }
+.card h2 { margin: 0 0 12px; font-size: 1.2rem; }
+.example-row, .action-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.chip, .ghost-btn, .primary-btn {
+  min-height: 42px;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.chip, .ghost-btn {
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+}
+.chip:hover, .ghost-btn:hover { border-color: var(--primary); color: var(--primary); }
+.chip.is-selected {
+  border-color: var(--primary);
+  background: var(--brand-soft);
+  color: var(--primary-strong);
+}
+label { display: block; margin-bottom: 8px; font-weight: 700; }
+textarea {
+  width: 100%;
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font: inherit;
+  resize: vertical;
+}
+.primary-btn { padding: 10px 18px; border: 0; background: var(--primary); color: #fff; }
+.primary-btn:hover { background: var(--primary-strong); }
+.transcript { margin: 0; padding-left: 20px; }
+.transcript li { margin: 0 0 10px; }
+.transcript .speaker { font-weight: 700; color: var(--brand); }
+.handoff-grid { display: grid; grid-template-columns: 140px 1fr; gap: 8px 12px; margin: 0 0 12px; }
+.handoff-grid dt { font-weight: 700; }
+.handoff-grid dd { margin: 0; }
+.result-kicker { margin: 0 0 6px; font-size: .8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.result-card.is-held { background: var(--warn-soft); border-color: #f0a8b0; }
+.result-card.is-held .result-kicker, .result-card.is-held h2 { color: var(--warn); }
+.result-card.is-confirmed { background: var(--ok-soft); border-color: #8fd4a8; }
+.result-card.is-confirmed .result-kicker, .result-card.is-confirmed h2 { color: var(--ok); }
+.next-step { margin-bottom: 0; color: var(--ink); font-weight: 700; }
+:focus-visible { outline: 3px solid #0263e0; outline-offset: 3px; }
+@media (max-width: 640px) {
+  .wrap { width: min(100% - 28px, 880px); }
+  .hero { padding-top: 16px; }
+  .handoff-grid { grid-template-columns: 1fr; }
+  .header-note { display: none; }
+}
