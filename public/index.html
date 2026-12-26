@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>HandoffLine</title>
-  <link rel="stylesheet" href="style.css?v=5">
-  <script src="app.js?v=5" defer></script>
+  <link rel="stylesheet" href="style.css?v=6">
+  <script src="app.js?v=6" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -18,14 +18,28 @@
   <main class="wrap">
     <section class="hero">
       <p class="eyebrow">Home-care visit handoff</p>
-      <h1>Aide calls. Handoff confirmed or held.</h1>
-      <p class="lead">Fictional demo records only. Not a clinical system. The buttons below are a sandbox demo, not a live phone call.</p>
+      <h1>Aide calls. The next aide sees the corrected handoff.</h1>
+      <p class="lead">Fictional demo records only. Not a clinical system.</p>
+      <ul class="readiness" id="readiness" aria-label="Demo readiness">
+        <li class="pill is-ok">Demo site online</li>
+        <li class="pill is-wait" id="phone-pill">Voice number pending</li>
+        <li class="pill is-sandbox" id="sandbox-pill">Sandbox examples are simulated</li>
+      </ul>
     </section>
 
     <section class="card call-card" aria-labelledby="call-heading">
-      <h2 id="call-heading">Call and confirm the handoff</h2>
+      <h2 id="call-heading">Run the visit handoff</h2>
       <p id="call-status" class="status-line">Ready. A seeded handoff is already on file.</p>
       <p id="phone-line" class="phone-line">Phone number appears here after Twilio is upgraded.</p>
+      <ol class="loop" id="loop" aria-label="Handoff loop">
+        <li data-step="dictated">Dictated</li>
+        <li data-step="corrected">Corrected</li>
+        <li data-step="filed">Confirmed or held</li>
+        <li data-step="received">Received</li>
+      </ol>
+      <div class="action-row demo-row">
+        <button type="button" class="primary-btn" id="demo-btn">Run 60-second demo</button>
+      </div>
       <div class="example-row">
         <button type="button" class="chip" data-scenario="routine" aria-pressed="false">Routine visit</button>
         <button type="button" class="chip" data-scenario="missed-insulin" aria-pressed="false">Missed insulin</button>
@@ -35,7 +49,7 @@
       <label for="input-text">Or type the aide’s words</label>
       <textarea id="input-text" rows="3" placeholder="This is Maya Chen. Visit with Client R..."></textarea>
       <div class="action-row">
-        <button type="button" class="primary-btn" id="send-btn">Send visit note</button>
+        <button type="button" class="ghost-btn" id="send-btn">Send visit note</button>
         <button type="button" class="ghost-btn" id="confirm-btn">Confirm corrected handoff</button>
         <button type="button" class="ghost-btn" id="reset-btn">Reset demo</button>
       </div>
@@ -44,6 +58,7 @@
     <section class="card result-card" id="result-card" aria-live="polite">
       <p class="result-kicker" id="result-kicker">Sample from previous shift</p>
       <h2 id="result-title">Already on file</h2>
+      <p class="diff" id="correction-diff" hidden></p>
       <dl class="handoff-grid" id="handoff-grid"></dl>
       <p class="next-step" id="result-next">Next: run Routine visit. This sample is not the current call.</p>
     </section>
