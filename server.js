@@ -149,5 +149,5 @@ app.ws("/ws", (ws) => {
 const port = Number(process.env.PORT || 8787);
 app.listen(port, "0.0.0.0", () => {
   resetState();
-  console.log(`HandoffLine listening on http://127.0.0.1:${port}`);
+  console.log(`HandoffLine listening on 0.0.0.0:${port}`);
 });
