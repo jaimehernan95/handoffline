@@ -7,7 +7,7 @@ HandoffLine is a Track 1 entry for the [Twilio Voice AI Hackathon](https://twili
 - Spoken correction updates the transcript and the structured handoff together
 - Confirmation files the corrected facts
 - Missed critical medication stays held for a supervisor
-- The next aide can retrieve the confirmed or held card
+- The next aide can retrieve the handoff only after the aide confirms it, and only if it is confirmed or held
 
 All clients and medications in this repo are fictional.
 
