@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>HandoffLine</title>
-  <link rel="stylesheet" href="style.css?v=4">
-  <script src="app.js?v=4" defer></script>
+  <link rel="stylesheet" href="style.css?v=5">
+  <script src="app.js?v=5" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -19,7 +19,7 @@
     <section class="hero">
       <p class="eyebrow">Home-care visit handoff</p>
       <h1>Aide calls. Handoff confirmed or held.</h1>
-      <p class="lead">Fictional demo records only. Not a clinical system.</p>
+      <p class="lead">Fictional demo records only. Not a clinical system. The buttons below are a sandbox demo, not a live phone call.</p>
     </section>
 
     <section class="card call-card" aria-labelledby="call-heading">
@@ -30,6 +30,7 @@
         <button type="button" class="chip" data-scenario="routine" aria-pressed="false">Routine visit</button>
         <button type="button" class="chip" data-scenario="missed-insulin" aria-pressed="false">Missed insulin</button>
         <button type="button" class="chip" data-scenario="next-aide" aria-pressed="false">Next aide hears it</button>
+        <button type="button" class="chip" data-scenario="acknowledge" aria-pressed="false">Next aide acknowledges</button>
       </div>
       <label for="input-text">Or type the aide’s words</label>
       <textarea id="input-text" rows="3" placeholder="This is Maya Chen. Visit with Client R..."></textarea>

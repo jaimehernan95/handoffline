@@ -79,7 +79,9 @@ function render(state) {
       ? "Held for supervisor"
       : handoff.status === "draft"
         ? "Corrected draft, waiting for confirm"
-        : "Confirmed for the next aide";
+        : handoff.receiptAcknowledged
+          ? "Received by the next aide"
+          : "Confirmed for the next aide";
   document.getElementById("handoff-grid").innerHTML = `
     <dt>Client</dt><dd>${escapeHtml(handoff.clientAlias)}</dd>
     <dt>Aide</dt><dd>${escapeHtml(handoff.aideAlias)}</dd>
@@ -88,16 +90,21 @@ function render(state) {
     <dt>Risks</dt><dd>${escapeHtml(handoff.risks)}</dd>
     <dt>Next action</dt><dd>${escapeHtml(handoff.nextAction)}</dd>
     <dt>Status</dt><dd>${escapeHtml(handoff.status)}${handoff.holdReason ? ` — ${escapeHtml(handoff.holdReason)}` : ""}</dd>
+    <dt>Receipt</dt><dd>${handoff.receiptAcknowledged ? "Next aide acknowledged" : "Not acknowledged yet"}</dd>
   `;
   document.getElementById("result-next").textContent = sample
     ? "Next: run Routine visit. This sample is not the current call."
     : held && handoff.status === "held" && state.callStatus === "awaiting-confirm"
       ? "Next: confirm the corrected hold."
       : held
-        ? "Next: click Next aide hears it. The hold stays."
+        ? handoff.receiptAcknowledged
+        ? "Next: the hold stays. Reset the demo or run Routine visit."
+        : "Next: click Next aide hears it, then acknowledge. The hold stays."
         : handoff.status === "draft"
           ? "Next: confirm the corrected handoff."
-          : "Next: click Next aide hears it, or run Missed insulin.";
+          : handoff.receiptAcknowledged
+          ? "Next: run Missed insulin, or reset the demo."
+          : "Next: click Next aide hears it, then Next aide acknowledges.";
 }
 
 async function loadState() {
