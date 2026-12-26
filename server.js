@@ -5,6 +5,7 @@ import twilio from "twilio";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
+  acknowledgeReceipt,
   confirmActiveHandoff,
   getPublicState,
   handleAideText,
@@ -71,6 +72,10 @@ app.post("/api/simulate", rateLimit, (req, res) => {
     }
     if (scenario === "next-aide") {
       res.json(readForNextAide());
+      return;
+    }
+    if (scenario === "acknowledge") {
+      res.json(acknowledgeReceipt());
       return;
     }
     if (scenario) {
